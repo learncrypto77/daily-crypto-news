@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Daily Crypto News — Canadian Crypto Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700;8..60,900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root {
+        /* Base palette matched to canadiancryptoacademy.com:
+           deep forest green, warm cream, soft mint and sage.
+           Red, amber and green highlights are kept on purpose —
+           they flag the Canada tags, the scam warning and the
+           "why it matters" boxes so the important items stand out. */
+        --bg: #f3f2ec;
+        --surface: #ffffff;
+        --surface-2: #e8ede0;
+        --ink: #1a2e27;
+        --ink-soft: #354a42;
+        --muted: #5a6d64;
+        --line: #ccd5c2;
+        --red: #b3202c;
+        --red-dark: #8c1620;
+        --red-tint: #fbeeee;
+        --navy: #14382e;
+        --navy-ink: #ffffff;
+        --brand-link: #17573a;
+        --green: #17633a;
+        --green-tint: #dcebd4;
+        --amber-tint: #fdf3e0;
+        --amber-ink: #7a4d00;
+        --code-bg: #10251e;
+        --code-ink: #e6f0e8;
+        --shadow: 0 1px 3px rgba(20, 56, 46, .09);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1f1a;
+          --surface: #182a24;
+          --surface-2: #1f352d;
+          --ink: #edf3ee;
+          --ink-soft: #c2d2c8;
+          --muted: #9ab0a3;
+          --line: #335046;
+          --red: #ff8a93;
+          --red-dark: #ffb3b9;
+          --red-tint: #3a1d22;
+          --navy: #0c241c;
+          --brand-link: #7fd6a4;
+          --green: #7fd6a4;
+          --green-tint: #1c3a2c;
+          --amber-tint: #3a2f14;
+          --amber-ink: #ffd88a;
+          --code-bg: #081511;
+          --code-ink: #e6f0e8;
+          --shadow: 0 1px 3px rgba(0,0,0,.4);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { font-size: 18px; }
+      html.larger { font-size: 20.5px; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Atkinson Hyperlegible", "Segoe UI", Verdana, sans-serif;
+        line-height: 1.6;
+      }
+      a { color: var(--brand-link); text-underline-offset: 3px; }
+      .scam-box a, .lead .src a { color: var(--red-dark); }
+      @media (prefers-color-scheme: dark) { .scam-box a, .lead .src a { color: var(--red); } }
+      a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 1rem 3rem; }
+
+      /* ---------- Masthead ---------- */
+      .masthead { padding: 1.6rem 0 1.1rem; border-bottom: 3px solid var(--ink); }
+      .dateline {
+        display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; align-items: baseline;
+        font-size: .92rem; color: var(--muted); margin: 0 0 .5rem;
+      }
+      .dateline strong { color: var(--ink); }
+      .edition-tag {
+        background: var(--red); color: #fff; font-weight: 700; font-size: .8rem;
+        padding: .15rem .6rem; border-radius: 999px; letter-spacing: .02em;
+      }
+      @media (prefers-color-scheme: dark) { .edition-tag { color: #1a0508; background: #ff8a93; } }
+      h1 {
+        font-family: "Source Serif 4", Georgia, serif; font-weight: 900;
+        font-size: clamp(2.1rem, 6vw, 3.3rem); line-height: 1.08; margin: 0 0 .5rem;
+      }
+      h1 .can { color: var(--red); }
+      .standfirst { font-size: 1.13rem; color: var(--ink-soft); margin: 0; max-width: 46rem; }
+      .standfirst strong { color: var(--ink); }
+
+      .toolbar { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+      .tool-btn {
+        font: inherit; font-size: .95rem; font-weight: 700; cursor: pointer;
+        background: var(--surface); color: var(--ink); border: 1.5px solid var(--line);
+        border-radius: 10px; padding: .5rem 1rem; min-height: 2.75rem;
+      }
+      .tool-btn:hover { border-color: var(--ink-soft); }
+      .tool-btn[aria-pressed="true"] { background: var(--navy); color: var(--navy-ink); border-color: var(--navy); }
+
+      /* ---------- At a glance ---------- */
+      .glance {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: .8rem; margin: 1.2rem 0 0;
+      }
+      .glance .cell {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: .85rem 1rem; box-shadow: var(--shadow);
+      }
+      .glance .k { font-size: .85rem; color: var(--muted); margin: 0; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+      .glance .v { font-size: 1.45rem; font-weight: 700; margin: .15rem 0 0; line-height: 1.25; }
+      .glance .n { font-size: .92rem; color: var(--ink-soft); margin: .1rem 0 0; }
+      .up { color: var(--green); }
+
+      /* ---------- Filters ---------- */
+      .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.6rem 0 .4rem; }
+      .filter-btn {
+        font: inherit; font-size: .98rem; font-weight: 700; cursor: pointer;
+        padding: .5rem 1.05rem; min-height: 2.75rem; border-radius: 999px;
+        background: var(--surface); color: var(--ink); border: 1.5px solid var(--line);
+      }
+      .filter-btn[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+      .filter-note { font-size: .92rem; color: var(--muted); margin: .3rem 0 0; }
+
+      /* ---------- Sections & stories ---------- */
+      section { margin-top: 2rem; }
+      .sec-head { display: flex; align-items: baseline; gap: .8rem; border-bottom: 2px solid var(--ink); padding-bottom: .35rem; margin-bottom: 1rem; }
+      .sec-head h2 { font-family: "Source Serif 4", Georgia, serif; font-size: 1.65rem; margin: 0; line-height: 1.2; }
+      .sec-head .flag { font-size: 1.2rem; }
+      .sec-head p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+      .lead {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 1.3rem 1.4rem; box-shadow: var(--shadow);
+      }
+      .lead h3 { font-family: "Source Serif 4", Georgia, serif; font-size: 1.7rem; line-height: 1.22; margin: .4rem 0 .6rem; }
+      .lead p { margin: 0 0 .8rem; font-size: 1.06rem; }
+      .lead p:last-of-type { margin-bottom: 0; }
+
+      .tag {
+        display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .04em;
+        text-transform: uppercase; padding: .18rem .6rem; border-radius: 999px;
+        background: var(--surface-2); color: var(--ink-soft);
+      }
+      .tag.ca { background: var(--red); color: #fff; }
+      @media (prefers-color-scheme: dark) { .tag.ca { color: #1a0508; } }
+      .tag.scam { background: var(--amber-tint); color: var(--amber-ink); }
+
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: .9rem; }
+      .story {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 1.1rem 1.2rem; box-shadow: var(--shadow);
+        display: flex; flex-direction: column; gap: .5rem;
+      }
+      .story h3 { font-family: "Source Serif 4", Georgia, serif; font-size: 1.28rem; line-height: 1.28; margin: 0; }
+      .story p { margin: 0; color: var(--ink-soft); font-size: 1rem; }
+      .story p strong { color: var(--ink); }
+      .story .src { margin-top: auto; padding-top: .4rem; font-size: .92rem; }
+      .why {
+        background: var(--green-tint); border-radius: 10px; padding: .6rem .8rem;
+        font-size: .97rem; color: var(--ink);
+      }
+      .why strong { display: block; font-size: .82rem; text-transform: uppercase; letter-spacing: .05em; color: var(--green); margin-bottom: .15rem; }
+      [hidden] { display: none !important; }
+
+      /* ---------- Prices ---------- */
+      .prices { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+      .price-row {
+        display: grid; grid-template-columns: 1.1fr 1fr 1fr auto; gap: .6rem; align-items: baseline;
+        padding: .85rem 1.2rem; border-bottom: 1px solid var(--line);
+      }
+      .price-row:last-child { border-bottom: none; }
+      .price-row.head { background: var(--surface-2); font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding-top: .6rem; padding-bottom: .6rem; }
+      .price-row .coin { font-weight: 700; font-size: 1.08rem; }
+      .price-row .coin span { color: var(--muted); font-weight: 400; font-size: .9rem; display: block; }
+      .price-row .num { font-variant-numeric: tabular-nums; font-size: 1.05rem; }
+      .chg { font-weight: 700; font-variant-numeric: tabular-nums; }
+      @media (max-width: 560px) {
+        .price-row { grid-template-columns: 1fr auto; }
+        .price-row .cad { display: none; }
+        .price-row.head .cad { display: none; }
+        .price-row .coin span { display: inline; margin-left: .4rem; }
+      }
+      .prices-note { font-size: .95rem; color: var(--muted); margin: .6rem 0 0; }
+
+      /* ---------- Scam watch ---------- */
+      .scam-box {
+        background: var(--red-tint); border: 2px solid var(--red); border-radius: 14px; padding: 1.3rem 1.4rem;
+      }
+      .scam-box h3 { font-family: "Source Serif 4", Georgia, serif; font-size: 1.5rem; margin: .4rem 0 .6rem; line-height: 1.25; }
+      .scam-box p { margin: 0 0 .8rem; font-size: 1.04rem; }
+      .scam-box ul { margin: 0 0 .9rem; padding-left: 1.3rem; }
+      .scam-box li { margin-bottom: .35rem; }
+      .report-line {
+        background: var(--surface); border-radius: 10px; padding: .8rem 1rem; font-size: 1.02rem;
+      }
+      .report-line strong { font-size: 1.12rem; }
+
+      /* ---------- Week ahead ---------- */
+      .week { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+      .week li {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+        padding: .8rem 1.1rem; display: flex; gap: 1rem; align-items: baseline; box-shadow: var(--shadow);
+      }
+      .week .d { font-weight: 700; white-space: nowrap; min-width: 7.2rem; }
+      .week .d small { display: block; color: var(--muted); font-weight: 400; }
+      @media (max-width: 560px) { .week li { flex-direction: column; gap: .15rem; } }
+
+      /* ---------- Embed / owner box ---------- */
+      .owner {
+        background: var(--navy); color: var(--navy-ink); border-radius: 14px; padding: 1.4rem;
+      }
+      .owner h2 { font-family: "Source Serif 4", Georgia, serif; font-size: 1.55rem; margin: 0 0 .6rem; overflow-wrap: anywhere; }
+      .owner p, .owner li { color: #d3e4d8; }
+      .owner ol { padding-left: 1.3rem; margin: .4rem 0 1rem; }
+      .owner li { margin-bottom: .4rem; }
+      .owner code { font-family: ui-monospace, "SF Mono", Consolas, monospace; }
+      .codebox {
+        background: var(--code-bg); color: var(--code-ink); border-radius: 10px;
+        padding: 1rem; font-size: .86rem; line-height: 1.55; margin: 0 0 .8rem;
+        white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, "SF Mono", Consolas, monospace;
+      }
+      details.owner-details { margin-top: 2rem; }
+      details.owner-details > summary {
+        cursor: pointer; font-weight: 700; font-size: 1.02rem; min-height: 2.75rem;
+        display: flex; align-items: center; color: var(--muted);
+      }
+      .colophon { overflow-wrap: anywhere; }
+      .copy-btn {
+        font: inherit; font-weight: 700; cursor: pointer; min-height: 2.75rem;
+        background: #fff; color: #14382e; border: none; border-radius: 10px; padding: .55rem 1.2rem;
+      }
+      .copy-status { font-size: .95rem; margin-left: .8rem; color: #bfe3c8; }
+
+      /* ---------- Sources & footer ---------- */
+      .sources { font-size: .98rem; color: var(--ink-soft); }
+      .sources ul { padding-left: 1.3rem; margin: .4rem 0 0; }
+      .sources li { margin-bottom: .3rem; }
+      footer { margin-top: 2.4rem; border-top: 2px solid var(--ink); padding-top: 1rem; }
+      .disclaimer {
+        background: var(--surface-2); border-radius: 12px; padding: 1rem 1.2rem; font-size: .98rem; color: var(--ink-soft);
+      }
+      .disclaimer strong { color: var(--ink); }
+      .colophon { font-size: .92rem; color: var(--muted); margin-top: .9rem; }
+
+      @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ================= MASTHEAD ================= -->
+      <header class="masthead">
+        <p class="dateline">
+          <span class="edition-tag">Morning edition</span>
+          <span><strong>Friday, November 27, 2026</strong> · Calgary, Alberta</span>
+          <span>Canadian Crypto Academy</span>
+        </p>
+        <h1>Daily <span class="can">Crypto</span> News</h1>
+        <p class="standfirst">
+          The day's crypto and money news, <strong>Canada first</strong> — written in plain language for
+          Canadian learners. Prices in Canadian and U.S. dollars, sources named for every story,
+          and a scam warning in every edition.
+        </p>
+        <div class="toolbar">
+          <button class="tool-btn" id="textSizeBtn" type="button" aria-pressed="false">A+ Make text larger</button>
+          <a class="tool-btn" href="#scam-watch" style="text-decoration:none; display:inline-flex; align-items:center;">Skip to today's scam warning</a>
+        </div>
+      </header>
+
+      <!-- ================= AT A GLANCE ================= -->
+      <div class="glance" aria-label="Today at a glance">
+        <div class="cell">
+          <p class="k">Bitcoin this morning</p>
+          <p class="v">$87,926 <span style="font-size:1rem;">CAD</span></p>
+          <p class="n">US$61,733 · <span class="up">▲ 1.4% in 24 hours</span></p>
+        </div>
+        <div class="cell">
+          <p class="k">Market mood</p>
+          <p class="v">12 — Extreme Fear</p>
+          <p class="n">Fear &amp; Greed Index. Prices rose today, but confidence is still very low.</p>
+        </div>
+        <div class="cell">
+          <p class="k">Bank of Canada rate</p>
+          <p class="v">2.50%</p>
+          <p class="n">Next decision: <strong>Wednesday, Dec. 9</strong>. Markets expect another small increase.</p>
+        </div>
+        <div class="cell">
+          <p class="k">Big number today</p>
+          <p class="v">US$5.39 billion</p>
+          <p class="n">Pulled out of U.S. Bitcoin ETFs in November — a record month. Story below.</p>
+        </div>
+      </div>
+
+      <!-- ================= FILTERS ================= -->
+      <nav class="filters" aria-label="Filter stories">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All stories</button>
+        <button class="filter-btn" type="button" data-filter="canada" aria-pressed="false">Canada</button>
+        <button class="filter-btn" type="button" data-filter="markets" aria-pressed="false">Markets</button>
+        <button class="filter-btn" type="button" data-filter="regulation" aria-pressed="false">Rules &amp; regulation</button>
+        <button class="filter-btn" type="button" data-filter="scam" aria-pressed="false">Scam safety</button>
+      </nav>
+      <p class="filter-note" id="filterNote">Showing every story in today's edition.</p>
+
+      <!-- ================= LEAD: CANADA ================= -->
+      <section data-cat="canada" aria-labelledby="lead-h">
+        <div class="sec-head"><span class="flag" aria-hidden="true">🍁</span><h2 id="lead-h">Canada's top story</h2></div>
+        <article class="lead">
+          <span class="tag ca">Payments Canada</span>
+          <h3>Canada's Real-Time Rail is live — and Interac e-Transfers start moving onto it in early 2027</h3>
+          <p>
+            Payments Canada's <strong>Real-Time Rail (RTR)</strong> — the new national system that moves money
+            between accounts in seconds, 24 hours a day — launched on <strong>November 9</strong>. In its
+            November 16 quarterly update, Payments Canada confirmed the phased rollout is on track:
+            the first participants are live now, more financial institutions are onboarding, and
+            <strong>beginning in early 2027, Interac e-Transfer transactions will gradually migrate onto the Rail</strong>
+            for real-time settlement.
+          </p>
+          <p>
+            Two details matter for everyday Canadians. First, Canada is the <strong>first G7 country to launch
+            instant payments with mandatory, centralized fraud checks from day one</strong> — including
+            confirmation of payee, which asks “is this really the person you meant to pay?” before money moves.
+            Second, the system is expected to reach <strong>more than 9 in 10 Canadians within its first year</strong>,
+            even though none of the Big Six banks were among the eight day-one participants
+            (Wealthsimple, KOHO, Peoples Trust and Questbank were).
+          </p>
+          <div class="why">
+            <strong>Why it matters to you</strong>
+            Faster payments cut both ways: money you send will arrive in seconds — and so will money sent to a
+            scammer. Confirmation of payee is a genuine new protection, but once a real-time payment is gone,
+            it is very hard to pull back. The habit of pausing before you send matters more, not less, from here.
+          </div>
+          <p class="src" style="margin-top:.8rem; font-size:.95rem;">
+            Sources:
+            <a href="https://www.payments.ca/canadas-real-time-rail-quarterly-update-jude-pinto-2026-q4" target="_blank" rel="noopener">Payments Canada, Q4 update (Nov. 16)</a> ·
+            <a href="https://www.payments.ca/canadas-real-time-rail-launch-confirmed-budget-2026" target="_blank" rel="noopener">Payments Canada on Budget 2026 (Nov. 5)</a>
+          </p>
+        </article>
+      </section>
+
+      <!-- ================= CANADA NEWS GRID ================= -->
+      <section data-cat="canada regulation" aria-labelledby="ca-h">
+        <div class="sec-head"><span class="flag" aria-hidden="true">🍁</span><h2 id="ca-h">Canada in focus</h2><p>Regulation, banks and Canadian markets</p></div>
+        <div class="grid">
+
+          <article class="story">
+            <span class="tag ca">Regulation · Ottawa</span>
+            <h3>Canada's stablecoin rules are open for comment until December 23</h3>
+            <p>
+              The Department of Finance published draft regulations under the <strong>Stablecoin Act</strong> on
+              October 24, and the public comment period closes <strong>Wednesday, December 23, 2026</strong>.
+              The rules would put the <strong>Bank of Canada in charge of supervising stablecoin issuers</strong>:
+              reserves must cover every coin in circulation at the end of each day, holders must be able to
+              redeem at full value within three business days, and issuers would be
+              <strong>prohibited from paying interest or yield</strong> just for holding a stablecoin.
+            </p>
+            <p>
+              The <em>Budget 2026 Implementation Act, No. 1</em>, tabled November 20, builds on this — banks would
+              have to issue stablecoins through separate, regulated subsidiaries. The government is targeting
+              <strong>fall 2027</strong> for the rules to take effect.
+            </p>
+            <div class="why"><strong>Why it matters to you</strong>
+              Stablecoins are often a beginner's first purchase. Canadian rules on reserves and redemption are
+              what would stand behind a future Canadian-dollar stablecoin — worth watching before you hold one.
+            </div>
+            <p class="src">Sources:
+              <a href="https://www.torys.com/our-latest-thinking/publications/2026/11/stablecoins" target="_blank" rel="noopener">Torys LLP analysis</a> ·
+              <a href="https://www.blg.com/en/insights/2026/11/stablecoin-era-canada-proposes-stablecoin-regulations-and-expands-the-payment-regulatory-framework" target="_blank" rel="noopener">BLG analysis</a>
+            </p>
+          </article>
+
+          <article class="story">
+            <span class="tag ca">Bank of Canada</span>
+            <h3>All six big banks now expect a rate increase on December 9</h3>
+            <p>
+              The Bank of Canada raised its policy rate to <strong>2.50%</strong> in October — its first increase
+              since 2023 — and Governor Tiff Macklem warned this week that energy-driven price pressures could
+              still spread to other goods. Market pricing now puts the odds of another quarter-point increase
+              on <strong>December 9</strong> at roughly 80%, and all of Canada's Big Six banks forecast one.
+            </p>
+            <p>
+              Before deciding, the Bank will see <strong>Canada's Q3 GDP on Monday, November 30</strong> and the
+              <strong>November jobs report on December 4</strong>. October inflation held at 3.1% — still above
+              the Bank's 2% target.
+            </p>
+            <div class="why"><strong>Why it matters to you</strong>
+              Higher rates make guaranteed returns (like GICs) more attractive and usually cool appetite for
+              riskier assets like crypto. This is context for the market mood — not a signal to buy or sell.
+            </div>
+            <p class="src">Sources:
+              <a href="https://connectica.ca/news/2026/11/big-six-banks-predict-december-rate-hike" target="_blank" rel="noopener">Connectica / bank forecasts</a> ·
+              <a href="https://www.nesto.ca/mortgage-basics/bank-of-canada-interest-rate-schedule/" target="_blank" rel="noopener">Bank of Canada 2026 schedule</a>
+            </p>
+          </article>
+
+          <article class="story">
+            <span class="tag ca">Canadian ETFs · TSX</span>
+            <h3>Canada's crypto ETF shelf, in one snapshot</h3>
+            <p>
+              Canada launched the <strong>world's first Bitcoin ETF in 2021</strong>, and the Toronto Stock Exchange
+              shelf has kept growing. Ranked by assets as of <strong>November 2, 2026</strong>, the largest Canadian
+              crypto ETFs include Fidelity's Advantage Bitcoin ETF (TSX: FBTC), the Purpose Bitcoin ETF
+              (TSX: BTCC, about C$1.6 billion), the CI Galaxy Bitcoin ETF (about C$1.5 billion), and CI Galaxy's
+              Ethereum ETF (about C$436 million). Solana and XRP ETFs — including Purpose's XRP ETF and 3iQ's
+              Solana Staking ETF — now trade in Canada as well.
+            </p>
+            <div class="why"><strong>Why it matters to you</strong>
+              For Canadians who want crypto exposure inside a TFSA or RRSP, a regulated TSX-listed ETF is a very
+              different thing from an offshore trading website: it is bought through your regular brokerage,
+              and no wallet or seed phrase is involved. Fees vary widely between funds — compare before choosing.
+            </div>
+            <p class="src">Source:
+              <a href="https://investingnews.com/daily/tech-investing/blockchain-investing/cryptocurrency-etfs/" target="_blank" rel="noopener">Investing News Network, 15 Canadian crypto ETFs (data as of Nov. 2)</a>
+            </p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- ================= MARKETS ================= -->
+      <section data-cat="markets" aria-labelledby="mkt-h">
+        <div class="sec-head"><h2 id="mkt-h">Markets this morning</h2><p>Prices checked this morning, Friday Nov. 27</p></div>
+
+        <div class="prices" role="table" aria-label="Selected crypto prices in Canadian and U.S. dollars">
+          <div class="price-row head" role="row"><span>Coin</span><span class="cad">Canadian $</span><span>U.S. $</span><span>24 hours</span></div>
+          <div class="price-row" role="row"><span class="coin">Bitcoin <span>BTC</span></span><span class="num cad">$87,926.38</span><span class="num">$61,733.05</span><span class="chg up">▲ 1.4%</span></div>
+          <div class="price-row" role="row"><span class="coin">Ethereum <span>ETH</span></span><span class="num cad">$2,465.42</span><span class="num">$1,730.97</span><span class="chg up">▲ 1.7%</span></div>
+          <div class="price-row" role="row"><span class="coin">Solana <span>SOL</span></span><span class="num cad">$104.40</span><span class="num">$73.30</span><span class="chg up">▲ 3.3%</span></div>
+          <div class="price-row" role="row"><span class="coin">XRP <span>XRP</span></span><span class="num cad">$1.39</span><span class="num">$0.9775</span><span class="chg up">▲ 2.3%</span></div>
+        </div>
+        <p class="prices-note">
+          A green morning after a hard month: most major coins rose 2–4% today, but U.S. markets are on a thin
+          Black Friday session and about <strong>US$7 billion in Bitcoin options expire today</strong>, which can
+          amplify moves in either direction. Prices change constantly — treat this table as this morning's
+          snapshot, not a live quote.
+        </p>
+
+        <div class="grid" style="margin-top:1rem;">
+          <article class="story">
+            <span class="tag">ETF flows</span>
+            <h3>Record month for Bitcoin ETF withdrawals</h3>
+            <p>
+              U.S. spot Bitcoin ETFs have lost a net <strong>US$5.39 billion in November</strong> through Wednesday —
+              already the largest monthly outflow since the funds launched in January 2024, passing June's
+              US$4.51 billion record, according to SoSoValue data reported by CoinDesk. Wednesday alone saw
+              US$453 million leave, the seventh straight outflow day, with BlackRock's IBIT accounting for
+              roughly US$4 billion of the month's total.
+            </p>
+            <p>
+              One bright spot: <strong>XRP ETFs recorded their first inflow of the month on Wednesday</strong>,
+              +US$4.07 million, all into Franklin Templeton's XRPZ.
+            </p>
+            <div class="why"><strong>Why it matters to you</strong>
+              ETF flows show what large investors are doing with regulated products. A record outflow month
+              alongside rising prices today is a reminder that a single green day is not a trend.
+            </div>
+            <p class="src">Source:
+              <a href="https://www.coindesk.com/daybook-us/2026/11/26/bitcoin-etfs-are-bleeding-cash-and-the-fed-is-unlikely-to-help" target="_blank" rel="noopener">CoinDesk Daybook (Nov. 26)</a>
+            </p>
+          </article>
+
+          <article class="story">
+            <span class="tag">Also today</span>
+            <h3>Fidelity files for a Chainlink ETF; tokenization keeps building</h3>
+            <p>
+              <strong>Fidelity has filed (Form S-1)</strong> to list a spot Chainlink (LINK) ETF on Nasdaq — a filing,
+              not an approval. Separately, tokenized real-world assets excluding stablecoins sit near
+              <strong>US$41.2 billion</strong>, the European Central Bank will accept tokenized bonds as collateral
+              from June 2027, and Japan's SBI and SMFG have launched a Solana-based venture for stablecoin
+              payments and tokenization.
+            </p>
+            <div class="why"><strong>Why it matters to you</strong>
+              “Tokenization” — putting traditional assets like bonds on a blockchain — is the slow, institutional
+              story underneath the daily price swings, and Canadian regulators are writing rules for the same shift.
+            </div>
+            <p class="src">Source: Canadian Crypto Academy morning research, Friday Nov. 27, 2026.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= SCAM WATCH ================= -->
+      <section data-cat="scam" id="scam-watch" aria-labelledby="scam-h">
+        <div class="sec-head"><h2 id="scam-h">Scam watch</h2><p>In every edition — please read this one</p></div>
+        <div class="scam-box">
+          <span class="tag scam">Ontario Securities Commission</span>
+          <h3>“Operation Niagara”: Canadian and U.S. agencies are hunting a wallet-emptying trick called approval phishing</h3>
+          <p>
+            On <strong>November 16</strong>, the Ontario Securities Commission began coordinating
+            <strong>Operation Niagara</strong> — a cross-border effort with the RCMP, Ontario Provincial Police,
+            Calgary and Edmonton Police, the U.S. Secret Service, and provincial regulators including the
+            Alberta and B.C. securities commissions. Its target is <strong>approval phishing</strong>: a fake
+            website, app or message — often dressed up as an airdrop, a prize claim, or a wallet “verification” —
+            tricks you into signing one approval, and your tokens can be moved out <strong>within minutes</strong>.
+            The fraudster never needs your password or seed phrase.
+          </p>
+          <p><strong>Stop and close the page if you see:</strong></p>
+          <ul>
+            <li>An unsolicited message offering free tokens, an airdrop, or a “limited-time” reward</li>
+            <li>A web address that looks almost — but not exactly — like a service you know</li>
+            <li>A wallet prompt asking you to approve <strong>unlimited</strong> spending of a token</li>
+            <li>Pressure to act quickly, or a claim that your wallet must be “verified” or “synced”</li>
+            <li>Anyone offering to <strong>recover lost crypto for an upfront fee</strong> — the CSA and OSC warn these “recovery” services are often a second scam</li>
+          </ul>
+          <p class="report-line">
+            <strong>If you think you were targeted:</strong> stop all contact, change passwords and turn on
+            multi-factor authentication, and report it to the
+            <strong>Canadian Anti-Fraud Centre at 1-888-495-8501</strong>. Before investing anywhere, check that
+            the firm is registered at <strong>AreTheyRegistered.ca</strong> — the Canadian Securities
+            Administrators' free checker.
+          </p>
+          <p class="src" style="margin-top:.8rem; font-size:.95rem;">Sources:
+            <a href="https://www.osc.ca/en/news-events/news/osc-coordinates-operation-niagara-agencies-disrupt-crypto-enabled-fraud" target="_blank" rel="noopener">OSC news release</a> ·
+            <a href="https://fcnb.ca/en/news-alerts/canadian-securities-regulators-issue-warning-about-fraudulent-investment-solicitations-involving" target="_blank" rel="noopener">CSA warning on fraudulent crypto solicitations</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= WEEK AHEAD ================= -->
+      <section aria-labelledby="week-h">
+        <div class="sec-head"><h2 id="week-h">The week ahead</h2><p>Canada first, then the world</p></div>
+        <ul class="week">
+          <li><span class="d">Mon, Nov. 30<small>Canada</small></span><span><strong>Canada Q3 GDP</strong> — the growth reading the Bank of Canada will weigh before its rate decision. U.S. MSCI index deletions also take effect at the close.</span></li>
+          <li><span class="d">Tue, Dec. 1<small>Crypto</small></span><span><strong>XRP escrow unlock</strong> — 1 billion XRP released, with roughly 700 million typically re-locked. HYPE also joins Franklin Templeton's EZPZ crypto index fund.</span></li>
+          <li><span class="d">Fri, Dec. 4<small>Canada + U.S.</small></span><span><strong>Jobs reports in both countries</strong> — Canada's November Labour Force Survey and the U.S. employment report land the same morning.</span></li>
+          <li><span class="d">Wed, Dec. 9<small>Canada + U.S.</small></span><span><strong>Bank of Canada rate decision</strong> — and the U.S. Federal Reserve's decision the same week. Both are expected to raise rates by a quarter point.</span></li>
+          <li><span class="d">Wed, Dec. 23<small>Canada</small></span><span><strong>Stablecoin comment deadline</strong> — last day to comment on the draft Stablecoin Act regulations described above.</span></li>
+        </ul>
+      </section>
+
+      <!-- ================= OWNER / EMBED (collapsed; setup notes for the site owner) ================= -->
+      <details class="owner-details">
+        <summary>Site owner setup — adding this page to the Academy website (tap to open)</summary>
+        <div class="owner">
+          <h2 id="owner-h">Adding this page to canadiancryptoacademy.com</h2>
+          <p>
+            This page is built to live inside your Hostinger <strong>Horizons</strong> site. You paste the embed
+            code <strong>once</strong>, using this page's published link — the link never changes, so you never
+            re-paste. <strong>One honest limit:</strong> each morning's new edition is prepared early in the
+            morning, but publishing it takes <strong>one tap from you</strong> to go live at that same link.
+            There is no fully hands-off switch yet; once you tap, your website shows the new edition right away.
+          </p>
+          <ol>
+            <li>In Horizons, add a new page (for example, <strong>Daily News</strong>) and add it to your site menu.</li>
+            <li>On that page, add an <strong>Embed / Custom HTML</strong> element.</li>
+            <li>Copy the code below, <strong>replace the words <code>YOUR-DAILY-NEWS-LINK</code> with this page's published link</strong>, and paste it into the embed element.</li>
+            <li>Set the embed to full width, publish, and open the page on your phone to check it reads well.</li>
+          </ol>
+          <div class="codebox" id="embedCode">&lt;iframe
+  src="YOUR-DAILY-NEWS-LINK"
+  title="Daily Crypto News — Canadian Crypto Academy"
+  style="width:100%; height:2400px; border:0; display:block;"
+  loading="lazy"
+  allowfullscreen&gt;
+&lt;/iframe&gt;</div>
+          <button class="copy-btn" type="button" id="copyBtn">Copy the embed code</button>
+          <span class="copy-status" id="copyStatus" role="status"></span>
+          <p style="margin-top:1rem;">
+            <strong>About the daily refresh:</strong> a new edition is prepared each morning from the same
+            research as the Academy's morning brief. It goes live at this page's link after the one-tap publish
+            described above. The edition date at the top of the page always shows which morning it belongs to —
+            if the date hasn't changed, that morning's edition hasn't been published yet.
+            <strong>Payments Canada's daily digest is now on the standing source list</strong> for this page,
+            alongside the Bank of Canada, the OSC/CSA, CoinDesk, The Block, Cointelegraph and Decrypt.
+          </p>
+        </div>
+      </details>
+
+      <!-- ================= SOURCES ================= -->
+      <section class="sources" aria-labelledby="src-h">
+        <div class="sec-head"><h2 id="src-h" style="font-size:1.35rem;">Sources used in today's edition</h2></div>
+        <ul>
+          <li><a href="https://www.payments.ca/canadas-real-time-rail-quarterly-update-jude-pinto-2026-q4" target="_blank" rel="noopener">Payments Canada — Real-Time Rail Q4 update, Nov. 16, 2026</a></li>
+          <li><a href="https://www.payments.ca/canadas-real-time-rail-launch-confirmed-budget-2026" target="_blank" rel="noopener">Payments Canada — Real-Time Rail launch confirmed in Budget 2026, Nov. 5, 2026</a></li>
+          <li><a href="https://www.osc.ca/en/news-events/news/osc-coordinates-operation-niagara-agencies-disrupt-crypto-enabled-fraud" target="_blank" rel="noopener">Ontario Securities Commission — Operation Niagara news release</a></li>
+          <li><a href="https://www.torys.com/our-latest-thinking/publications/2026/11/stablecoins" target="_blank" rel="noopener">Torys LLP — Stablecoins: the evolving Canadian regulatory framework</a></li>
+          <li><a href="https://www.blg.com/en/insights/2026/11/stablecoin-era-canada-proposes-stablecoin-regulations-and-expands-the-payment-regulatory-framework" target="_blank" rel="noopener">BLG — Canada proposes stablecoin regulations</a></li>
+          <li><a href="https://www.coindesk.com/daybook-us/2026/11/26/bitcoin-etfs-are-bleeding-cash-and-the-fed-is-unlikely-to-help" target="_blank" rel="noopener">CoinDesk — Spot Bitcoin ETFs on track for record monthly outflow, Nov. 26, 2026</a></li>
+          <li><a href="https://investingnews.com/daily/tech-investing/blockchain-investing/cryptocurrency-etfs/" target="_blank" rel="noopener">Investing News Network — 15 Canadian crypto ETFs (assets as of Nov. 2, 2026)</a></li>
+          <li><a href="https://fcnb.ca/en/news-alerts/canadian-securities-regulators-issue-warning-about-fraudulent-investment-solicitations-involving" target="_blank" rel="noopener">Canadian Securities Administrators — warning on fraudulent crypto investment solicitations</a></li>
+          <li>Market prices, ETF flow detail and the week-ahead calendar: Canadian Crypto Academy morning research, Friday, November 27, 2026.</li>
+        </ul>
+      </section>
+
+      <!-- ================= FOOTER ================= -->
+      <footer>
+        <div class="disclaimer">
+          <strong>Education only — not financial advice.</strong> Daily Crypto News is published by the
+          Canadian Crypto Academy for general education. Nothing here is a recommendation to buy, sell, or hold
+          any cryptocurrency or security, and nothing here is personalized investment, tax, or legal advice.
+          Cryptocurrency is volatile and high-risk; values shown are a morning snapshot and change constantly.
+          Always do your own research, check that any firm you deal with is registered in Canada, and consider
+          speaking with a registered financial advisor before making investment decisions.
+        </div>
+        <p class="colophon">
+          Daily Crypto News · Canadian Crypto Academy · Questions:
+          learncryptocurrency@canadiancryptoacademy.com · Next edition: tomorrow morning (Mountain Time).
+        </p>
+      </footer>
+
+    </div>
+
+    <script>
+      (function () {
+        // --- Larger-text toggle (senior-friendly) ---
+        var btn = document.getElementById('textSizeBtn');
+        btn.addEventListener('click', function () {
+          var on = document.documentElement.classList.toggle('larger');
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          btn.textContent = on ? 'A− Standard text size' : 'A+ Make text larger';
+        });
+
+        // --- Story filters ---
+        var filterBtns = document.querySelectorAll('.filter-btn');
+        var sections = document.querySelectorAll('section[data-cat]');
+        var note = document.getElementById('filterNote');
+        var labels = {
+          all: "Showing every story in today's edition.",
+          canada: 'Showing Canadian stories — Payments Canada, the Bank of Canada, regulation and Canadian markets.',
+          markets: "Showing market stories — this morning's prices and ETF flows.",
+          regulation: 'Showing rules and regulation stories — stablecoin rules and the Bank of Canada.',
+          scam: "Showing today's scam warning. Please share it with anyone who needs it."
+        };
+        filterBtns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            var f = b.getAttribute('data-filter');
+            filterBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+            sections.forEach(function (s) {
+              var cats = (s.getAttribute('data-cat') || '').split(' ');
+              s.hidden = !(f === 'all' || cats.indexOf(f) !== -1);
+            });
+            note.textContent = labels[f] || labels.all;
+          });
+        });
+
+        // --- Copy embed code ---
+        var copyBtn = document.getElementById('copyBtn');
+        var status = document.getElementById('copyStatus');
+        copyBtn.addEventListener('click', function () {
+          var text = document.getElementById('embedCode').textContent;
+          function done(ok) {
+            status.textContent = ok
+              ? 'Copied. Paste it into the Horizons embed element, then replace YOUR-DAILY-NEWS-LINK with this page\u2019s link.'
+              : 'Copy did not work in this browser — select the code above and copy it manually.';
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+          } else { done(false); }
+        });
+      })();
+    </script>
+  </body>
+</html>
